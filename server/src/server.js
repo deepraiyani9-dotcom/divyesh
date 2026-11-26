@@ -85,9 +85,14 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
   },
 }));
 
-app.get('/api/health', (_req, res) => {
-  res.json({ success: true, message: 'Lotus Agritech API is running' });
+
+app.get("/", (req, res) => {
+    res.send("Welcome to Lotus Agritech!");
 });
+
+// app.get('/api/health', (_req, res) => {
+//   res.json({ success: true, message: 'Lotus Agritech API is running' });
+// });
 
 app.use('/api/auth', authRoutes);
 app.use('/api', apiRoutes);
@@ -111,3 +116,4 @@ start().catch((err) => {
 });
 
 module.exports = app;
+
