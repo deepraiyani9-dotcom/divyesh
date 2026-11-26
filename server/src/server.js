@@ -86,7 +86,7 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
 }));
 
 
-app.get("/", (req, res) => {
+app.get("/", (_req, res) => {
     res.send("Welcome to Lotus Agritech!");
 });
 
